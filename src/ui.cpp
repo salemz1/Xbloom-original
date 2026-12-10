@@ -14,6 +14,7 @@
 
 #include <Arduino.h>
 #include <lvgl.h>
+#include "sleep_bg.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -1694,8 +1695,14 @@ uint32_t clock_color_pref() {
 }
 
 void build_clock() {
-  clock_layer = dotfx::clock_create(lv_layer_top());
+  clock_layer = lv_image_create(lv_layer_top());
+  lv_image_set_src(clock_layer, sleep_bg_source());
+  lv_obj_center(clock_layer);
   lv_obj_add_flag(clock_layer, RTL_KEEP);
+  lv_obj_add_flag(clock_layer, LV_OBJ_FLAG_CLICKABLE);
+  lv_obj_add_event_cb(clock_layer, [](lv_event_t *) {
+    wake_req = true;
+  }, LV_EVENT_PRESSED, nullptr);
   show(clock_layer, false);
 }
 
@@ -1738,6 +1745,7 @@ void clock_date(const struct tm &t, char *out, size_t n) {
 }
 
 void refresh_clock() {
+}
   struct tm t;
   if (!net::local_time(&t)) return;
   char hm[16], date[64], hijri[64], prayer[40];
