@@ -1744,16 +1744,7 @@ void clock_date(const struct tm &t, char *out, size_t n) {
   snprintf(out, n, "%s %d %s", day, t.tm_mday, month);  // MON 2 NOV
 }
 
-void refresh_clock() {
-}
-  struct tm t;
-  if (!net::local_time(&t)) return;
-  char hm[16], date[64], hijri[64], prayer[40];
-  format_clock(t, hm, sizeof hm);
-  clock_date(t, date, sizeof date);
-  clock_extras(t, hijri, sizeof hijri, prayer, sizeof prayer);
-  dotfx::clock_set(clock_layer, hm, date, clock_color_pref(), hijri, prayer);
-}
+void refresh_clock() {}
 
 // ---- Clock options: at night, Hijri date, prayer times -------------------------------
 lv_obj_t *scr_clockopt, *co_night_dd, *co_city_dd, *co_today_title, *co_today[islamic::N_TIMES][2];
